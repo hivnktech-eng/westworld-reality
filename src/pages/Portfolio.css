@@ -1,0 +1,127 @@
+/* Portfolio Page - Modern UI/UX Styles */
+
+.portfolio-header-modern {
+  padding: 12vw 0 4vw;
+  background-color: var(--color-bg-primary);
+}
+
+.portfolio-grid-section-modern {
+  background-color: var(--color-bg-primary);
+  padding-top: 0;
+}
+
+.portfolio-grid-modern {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4vw;
+  align-items: start;
+}
+
+.portfolio-card-modern {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  cursor: pointer;
+}
+
+/* Asymmetrical Layout Logic */
+.portfolio-card-modern:nth-child(even) {
+  margin-top: 10vw; /* Staggered effect */
+}
+
+.portfolio-card-modern.large .portfolio-img-wrapper {
+  aspect-ratio: 4/5;
+}
+
+.portfolio-card-modern.medium .portfolio-img-wrapper {
+  aspect-ratio: 1/1;
+}
+
+.portfolio-img-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: #eee;
+}
+
+.portfolio-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.portfolio-hover-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.arrow-icon {
+  color: white;
+  transform: translate(-20px, 20px);
+  transition: transform var(--transition-normal);
+}
+
+.portfolio-card-modern:hover .portfolio-img-wrapper img {
+  transform: scale(1.05);
+}
+
+.portfolio-card-modern:hover .portfolio-hover-overlay {
+  opacity: 1;
+}
+
+.portfolio-card-modern:hover .arrow-icon {
+  transform: translate(0, 0);
+}
+
+.portfolio-info-modern {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.info-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.info-top h3 {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  margin-bottom: 0;
+  line-height: 1.2;
+}
+
+.micro-label.status {
+  margin-bottom: 0;
+  color: var(--color-accent);
+}
+
+.info-bottom {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+  margin-top: 0.5rem;
+}
+
+@media screen and (max-width: 768px) {
+  .portfolio-grid-modern {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+  
+  .portfolio-card-modern:nth-child(even) {
+    margin-top: 0;
+  }
+}
